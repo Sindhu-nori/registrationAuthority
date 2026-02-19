@@ -579,9 +579,9 @@ public class RARestController {
 			System.out.println("Email id  " + expireSubscriberCertRequestDTO.getEmail());
 			System.out.println("Mobile number id  " + expireSubscriberCertRequestDTO.getMobileNumber());
 			return this.raServiceIface.expireSubscriberCert(expireSubscriberCertRequestDTO);
-		} catch (Exception var3) {
-			var3.printStackTrace();
-			return AppUtil.createApiResponse(false, "Error ", var3.getMessage().toString());
+		} catch (Exception e) {
+			logger.error("Unexpected exception", e);
+			return AppUtil.createApiResponse(false, "Error ", e.getMessage().toString());
 		}
 	}
 
