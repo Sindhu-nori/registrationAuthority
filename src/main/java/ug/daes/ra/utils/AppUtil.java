@@ -5,6 +5,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+
+import org.slf4j.Logger;
 import ug.daes.ra.dto.ApiResponses;
 
 import javax.crypto.Cipher;
@@ -23,11 +25,32 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.stream.IntStream;
 
+import org.slf4j.LoggerFactory;
+
+import javax.crypto.Cipher;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.PBEKeySpec;
+import javax.crypto.spec.SecretKeySpec;
+import java.security.SecureRandom;
+import java.security.spec.KeySpec;
+import java.nio.ByteBuffer;
+import java.util.Base64;
+
+
 
 public class AppUtil {
 
     /** The upper alphabet. */
     static String upperAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    private static final Logger logger = LoggerFactory.getLogger(AppUtil.class);
+
+    private static final int IV_LENGTH = 12;        // GCM recommended
+    private static final int SALT_LENGTH = 16;
+    private static final int TAG_LENGTH = 128;      // in bits
+    private static final int ITERATIONS = 65536;
+    private static final int KEY_LENGTH = 256;
 
     /**
      * Generate PKI key id.
@@ -206,7 +229,7 @@ public class AppUtil {
         try {
             newJsonData = mapper.writeValueAsString(paths);
         } catch (JsonProcessingException e) {
-            e.printStackTrace();
+            logger.error("Unexpected exception", e);
         }
         return newJsonData;
     }
@@ -223,7 +246,7 @@ public class AppUtil {
 
 
         } catch(Exception e) {
-            e.printStackTrace();
+            logger.error("Unexpected exception", e);
         }
         return paths;
     }
@@ -257,7 +280,7 @@ public class AppUtil {
                     new TypeReference<Map<String, String>>() {});
             return map;
         } catch (JsonProcessingException e) {
-            e.printStackTrace();
+            logger.error("Unexpected exception", e);
         }
         return null;
     }
@@ -274,25 +297,77 @@ public class AppUtil {
         return salt.getBytes();
     }
 
-    public static String encrypt(String plainText) {
-        String secretKey = "DiGiTaLtRuStTeChNoLoGy";
-        try {
-            byte[] iv = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-            IvParameterSpec ivspec = new IvParameterSpec(iv);
-//			PBKDF2WithHmacSHA256
-            SecretKeyFactory factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1");
-            KeySpec spec = new PBEKeySpec(secretKey.toCharArray(), getSalt(plainText), 65536, 256);
-            SecretKey tmp = factory.generateSecret(spec);
-            SecretKeySpec secretKeySpec = new SecretKeySpec(tmp.getEncoded(), "AES");
+//    public static String encrypt(String plainText) {
+//        String secretKey = "DiGiTaLtRuStTeChNoLoGy";
+//        try {
+//            byte[] iv = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+//            IvParameterSpec ivspec = new IvParameterSpec(iv);
+////			PBKDF2WithHmacSHA256
+//            SecretKeyFactory factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1");
+//            KeySpec spec = new PBEKeySpec(secretKey.toCharArray(), getSalt(plainText), 65536, 256);
+//            SecretKey tmp = factory.generateSecret(spec);
+//            SecretKeySpec secretKeySpec = new SecretKeySpec(tmp.getEncoded(), "AES");
+//
+//            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+//            cipher.init(Cipher.ENCRYPT_MODE, secretKeySpec, ivspec);
+//            return Base64.getEncoder().encodeToString(cipher.doFinal(plainText.getBytes("UTF-8")));
+//        } catch (Exception e) {
+//            System.out.println("Error while encrypting: " + e.toString());
+//        }
+//        return null;
+//    }
 
-            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
-            cipher.init(Cipher.ENCRYPT_MODE, secretKeySpec, ivspec);
-            return Base64.getEncoder().encodeToString(cipher.doFinal(plainText.getBytes("UTF-8")));
-        } catch (Exception e) {
-            System.out.println("Error while encrypting: " + e.toString());
-        }
-        return null;
+public static String encrypt(String plainText) {
+    String password = "DiGiTaLtRuStTeChNoLoGy";
+
+    try {
+        SecureRandom secureRandom = new SecureRandom();
+
+        // 1️⃣ Generate random salt
+        byte[] salt = new byte[SALT_LENGTH];
+        secureRandom.nextBytes(salt);
+
+        // 2️⃣ Derive key using PBKDF2 SHA256
+        SecretKeyFactory factory =
+                SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
+
+        KeySpec spec = new PBEKeySpec(
+                password.toCharArray(),
+                salt,
+                ITERATIONS,
+                KEY_LENGTH
+        );
+
+        byte[] keyBytes = factory.generateSecret(spec).getEncoded();
+        SecretKeySpec secretKey = new SecretKeySpec(keyBytes, "AES");
+
+        // 3️⃣ Generate random IV
+        byte[] iv = new byte[IV_LENGTH];
+        secureRandom.nextBytes(iv);
+
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        GCMParameterSpec gcmSpec =
+                new GCMParameterSpec(TAG_LENGTH, iv);
+
+        cipher.init(Cipher.ENCRYPT_MODE, secretKey, gcmSpec);
+
+        byte[] cipherText = cipher.doFinal(plainText.getBytes("UTF-8"));
+
+        // 4️⃣ Combine salt + IV + ciphertext
+        ByteBuffer byteBuffer =
+                ByteBuffer.allocate(salt.length + iv.length + cipherText.length);
+
+        byteBuffer.put(salt);
+        byteBuffer.put(iv);
+        byteBuffer.put(cipherText);
+
+        return Base64.getEncoder()
+                .encodeToString(byteBuffer.array());
+
+    } catch (Exception e) {
+        throw new RuntimeException("Encryption failed", e);
     }
+}
 
     public static String getDate(){
         SimpleDateFormat smpdate = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");

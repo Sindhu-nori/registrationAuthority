@@ -476,7 +476,7 @@ public class RARestController {
 		}
 		catch (Exception e){
 			logger.error( CLASS +":: compareImage() :: error :: " + e.getMessage());
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			return AppUtil.createApiResponse(false,e.getMessage(),null);
 		}
 	}
@@ -493,7 +493,7 @@ public class RARestController {
 		}
 		catch (Exception e){
 			logger.error( CLASS +":: getFeatures() :: error :: " + e.getMessage());
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			return AppUtil.createApiResponse(false,e.getMessage(),null);
 		}
 	}
@@ -515,7 +515,7 @@ public class RARestController {
 		}
 		catch (Exception e){
 			logger.error( CLASS +":: getFeatures() :: error :: " + e.getMessage());
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			return AppUtil.createApiResponse(false,e.getMessage(),null).toString();
 		}
 	}
@@ -548,7 +548,7 @@ public class RARestController {
 			return response;
 		}
 		catch(Exception e){
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			return new Response(false , "Error ", e.getMessage());
 		}
 	}
@@ -567,7 +567,7 @@ public class RARestController {
 			return new String(encrypt.getResponse());
 		}
 		catch(Exception e){
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			return new Response(false , "Error ", e.getMessage()).toString();
 		}
 	}

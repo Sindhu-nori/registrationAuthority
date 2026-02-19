@@ -298,18 +298,18 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 			throw new RAServiceException(ErrorCodes.E_SUBSCRIBER_CERTIFICATES_ARE_ACTIVE);
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			sentryClientExceptions.captureExceptions(e);
 			logger.error(CLASS + " issueCertificate() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			sentryClientExceptions.captureExceptions(e);
 			logger.error(CLASS + " issueCertificate() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			sentryClientExceptions.captureExceptions(e);
 			logger.error(CLASS + " issueCertificate() ::  EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
@@ -359,7 +359,7 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 			return Constant.SUCCESS;
 		} catch (RAServiceException e) {
 			logger.error(CLASS + " :: processRequest :: RAServiceException :: " + e.getMessage());
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			throw new Exception(e.getMessage());
 		}
 
@@ -484,16 +484,16 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 			return Constant.COMPLETED;
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " checkCertificateStatus() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " checkCertificateStatus() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " checkCertificateStatus() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -526,7 +526,7 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 				return new APIResponse(false,messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",null, Locale.ENGLISH), null);
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			return new APIResponse(false,messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",null, Locale.ENGLISH), null);
 		}
 	}
@@ -748,16 +748,16 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 			}
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " revokeCertificate() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " revokeCertificate() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " revokeCertificate() ::  EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -1042,16 +1042,16 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 			}
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " issueCertificateCallback() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " issueCertificateCallback() :: IN RAServiceException{}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " issueCertificateCallback() ::  EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -1106,18 +1106,18 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 			return certificateData.toString();
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCertificateDetailsBySubscriberUniqueId() :: IN DATABASE EXCEPTION {}",
 					e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCertificateDetailsBySubscriberUniqueId() :: IN RAServiceException {}",
 					e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCertificateDetailsBySubscriberUniqueId() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -1152,18 +1152,18 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 			return lifeCyclesLogs.toString();
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCertificateLifeCycleLogsBySubscriberUniqueId() :: IN DATABASE EXCEPTION {}",
 					e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCertificateLifeCycleLogsBySubscriberUniqueId() :: IN RAServiceException {}",
 					e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCertificateLifeCycleLogsBySubscriberUniqueId() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -1282,16 +1282,16 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 			}
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " verifyCertficatesPins() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " verifyCertficatesPins() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " verifyCertficatesPins() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -1314,16 +1314,16 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 				throw new RAServiceException(ErrorCodes.E_CERTIFICATE_TYPE_NOT_FOUND);
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCertificateDataByCertificateType() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCertificateDataByCertificateType() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCertificateDataByCertificateType() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -1363,7 +1363,7 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 //				return AppUtil.createApiResponse(false, "Something went wrong. Try after sometime", null);
 //			}
 //		} catch (Exception e) {
-//			e.printStackTrace();
+//			logger.error("Unexpected exception", e);
 //			logger.error(CLASS + "sendOtp >> ERROR:: >> " + e.getMessage());
 //			return AppUtil.createApiResponse(false, e.getMessage(), null);
 //		}
@@ -1388,7 +1388,7 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 //			}
 //			return AppUtil.createApiResponse(false, res.getBody().getMessage(), null);
 //		} catch (Exception e) {
-//			e.printStackTrace();
+//			logger.error("Unexpected exception", e);
 //			return AppUtil.createApiResponse(false, e.getMessage(), null);
 //		}
 //
@@ -1412,18 +1412,18 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 				throw new RAServiceException(ErrorCodes.E_CERTIFICATE_TYPE_NOT_FOUND);
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getOrganizationCertificateDataByCertificateType() :: IN DATABASE EXCEPTION {}",
 					e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getOrganizationCertificateDataByCertificateType() :: RAServiceException {} ",
 					e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getOrganizationCertificateDataByCertificateType() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -1457,18 +1457,18 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 				throw new RAServiceException(ErrorCodes.E_CERTIFICATE_TYPE_NOT_FOUND);
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCertificateDataByCertificateTypeForAgent() :: IN DATABASE EXCEPTION {}",
 					e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCertificateDataByCertificateTypeForAgent() :: IN RAServiceException {}",
 					e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCertificateDataByCertificateTypeForAgent() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -1498,18 +1498,18 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 				throw new RAServiceException(ErrorCodes.E_CERTIFICATE_TYPE_NOT_FOUND);
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getOrganizationCertificateDataByCertificateTypeForAgent() :: IN DATABASE EXCEPTION {}",
 					e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getOrganizationCertificateDataByCertificateTypeForAgent() :: IN RAServiceException {}",
 					e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getOrganizationCertificateDataByCertificateTypeForAgent() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -1648,13 +1648,13 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 
 		}catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				| PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " expireSubscriberCert() :: IN DATABASE EXCEPTION {}",
 					e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " expireSubscriberCert() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -1877,12 +1877,12 @@ public class RAServiceIfaceImpl implements RAServiceIface {
 //
 //		}catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 //				| PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-//			e.printStackTrace();
+//			logger.error("Unexpected exception", e);
 //
 //			return AppUtil.createApiResponse(false, "Something went wrong please try after sometime", null);
 //		} catch (Exception e) {
 //
-//			e.printStackTrace();
+//			logger.error("Unexpected exception", e);
 //			return AppUtil.createApiResponse(false, "Something went wrong please try after sometime", null);
 //		}
 //	}

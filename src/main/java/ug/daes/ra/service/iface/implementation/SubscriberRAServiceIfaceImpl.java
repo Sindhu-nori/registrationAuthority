@@ -192,16 +192,16 @@ public class SubscriberRAServiceIfaceImpl implements SubscriberRAServiceIface {
 
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getSubscriberDetailsBySearchType() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getSubscriberDetailsBySearchType() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getSubscriberDetailsBySearchType() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -223,7 +223,7 @@ public class SubscriberRAServiceIfaceImpl implements SubscriberRAServiceIface {
 			// String selfie = new String(Base64.getEncoder().encode(buffer));
 			return new String(Base64.getEncoder().encode(buffer));
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getBase64String() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -250,12 +250,12 @@ public class SubscriberRAServiceIfaceImpl implements SubscriberRAServiceIface {
 			return dashboardDetails.toString();
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCountOfAllSubscribers() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCountOfAllSubscribers() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -287,16 +287,16 @@ public class SubscriberRAServiceIfaceImpl implements SubscriberRAServiceIface {
 			return subscriberStatus.getSubscriberStatus();
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " updateSubscriberStatus() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " updateSubscriberStatus() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " updateSubscriberStatus() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -353,18 +353,18 @@ public class SubscriberRAServiceIfaceImpl implements SubscriberRAServiceIface {
 			}
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " updateDeviceStatusAndSubscriberStatus() :: IN DATABASE EXCEPTION {}",
 					e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " updateDeviceStatusAndSubscriberStatus() :: IN RAServiceException {}",
 					e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " updateDeviceStatusAndSubscriberStatus() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -400,16 +400,16 @@ public class SubscriberRAServiceIfaceImpl implements SubscriberRAServiceIface {
 			return jsonToString;
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getSubscriberList() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getSubscriberList() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getSubscriberList() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -423,12 +423,12 @@ public class SubscriberRAServiceIfaceImpl implements SubscriberRAServiceIface {
 			return new ApiResponse_CertCount(true, "Certficate count fetched successfully", count);
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCountOfAllCertificates() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getCountOfAllCertificates() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -474,7 +474,7 @@ public class SubscriberRAServiceIfaceImpl implements SubscriberRAServiceIface {
 			);
 
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			return new ApiResponse_CertCount(
 					false,
 					messageSource.getMessage(
@@ -535,16 +535,16 @@ public class SubscriberRAServiceIfaceImpl implements SubscriberRAServiceIface {
 			return jsonToString;
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getSubscriberName() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getSubscriberName() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " getSubscriberName() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -648,7 +648,7 @@ public class SubscriberRAServiceIfaceImpl implements SubscriberRAServiceIface {
 
 			return AppUtil.createApiResponse(true,"Status",serviceResponse);
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS +" :: getFeatures() :: Exception :: "+e.getMessage());
 			return AppUtil.createApiResponse(false,"Status",null);
 		}

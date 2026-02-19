@@ -1,5 +1,7 @@
 package ug.daes.ra.service.iface.implementation;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +19,9 @@ public class VisitorCompleteDetailsImpl implements VisitorCompleteDetailsIface {
 
 	@Autowired
 	VisitorCompleteDetailsRepository visitorCompleteDetailsRepository;
+
+	private static final Logger logger =
+			LoggerFactory.getLogger(VisitorCompleteDetailsImpl.class);
 
 	@Override
 	public ApiResponses getDocumentDetailsBydocumentId(String documentNumber, String documentType) {
@@ -59,7 +64,7 @@ public class VisitorCompleteDetailsImpl implements VisitorCompleteDetailsIface {
 				return AppUtil.createApiResponse(false, "Data not found", null);
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			return AppUtil.createApiResponse(false, "Something went wrong.Please try after sometime", null);
 			// return new ApiResponse(false,"Something went wrong.Please try after
 			// sometime.",null);

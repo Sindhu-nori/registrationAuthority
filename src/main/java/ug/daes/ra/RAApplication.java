@@ -197,7 +197,7 @@
 //					System.exit(1);
 //				}
 //			} catch (PKICoreServiceException e) {
-//				e.printStackTrace();
+//				logger.error("Unexpected exception", e);
 //				System.exit(1);
 //			}
 //		}
@@ -330,7 +330,7 @@ public class RAApplication extends SpringBootServletInitializer {
 					System.exit(1);
 				}
 			} catch (PKICoreServiceException e) {
-				e.printStackTrace();
+				logger.error("Unexpected exception", e);
 				System.exit(1);
 			}
 		}

@@ -204,16 +204,16 @@ public class RALocalGenrateSignatureIfaceImpl implements RALocalGenrateSignature
 			}
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				| PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " generateSignatureForAgentSubscriber() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " generateSignatureForAgentSubscriber() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " generateSignatureForAgentSubscriber() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -309,16 +309,16 @@ public class RALocalGenrateSignatureIfaceImpl implements RALocalGenrateSignature
 
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				| PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " generateSignatureForAgentSubscriber() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " generateSignatureForAgentSubscriber() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " generateSignatureForAgentSubscriber() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));

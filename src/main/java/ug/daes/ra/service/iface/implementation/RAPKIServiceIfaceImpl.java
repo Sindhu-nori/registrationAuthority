@@ -437,16 +437,16 @@ public class RAPKIServiceIfaceImpl implements RAPKIServiceIface {
 
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " setPin() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " setPin() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " setPin() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -554,7 +554,7 @@ public class RAPKIServiceIfaceImpl implements RAPKIServiceIface {
 			LogModel logModel = NativeUtils.getLogModel(logModelDTO);
 			rabbitMQSender.send(logModel);
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 		}
 
 	}
@@ -672,17 +672,17 @@ public class RAPKIServiceIfaceImpl implements RAPKIServiceIface {
 			return serviceResponse.getSignature();
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " setPin() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 //			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 //					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " setPin() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " setPin() :: exception {} ", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 //			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
@@ -795,16 +795,16 @@ public class RAPKIServiceIfaceImpl implements RAPKIServiceIface {
 //			return CompletableFuture.completedFuture(serviceResponse.getSignature());
 //		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 //				| PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-//			e.printStackTrace();
+//			logger.error("Unexpected exception", e);
 //			logger.error(CLASS + " setPin() :: IN DATABASE EXCEPTION {}", e.getMessage());
 //			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 //					null, Locale.ENGLISH));
 //		} catch (RAServiceException e) {
-//			e.printStackTrace();
+//			logger.error("Unexpected exception", e);
 //			logger.error(CLASS + " setPin() :: IN RAServiceException {}", e.getMessage());
 //			throw new RAServiceException(e.getMessage());
 //		} catch (Exception e) {
-//			e.printStackTrace();
+//			logger.error("Unexpected exception", e);
 //			logger.error(CLASS + " setPin() :: exception {} ", e.getMessage());
 //			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 //					null, Locale.ENGLISH));
@@ -909,16 +909,16 @@ public class RAPKIServiceIfaceImpl implements RAPKIServiceIface {
 			}
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " generateSignatureOrganization() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " generateSignatureOrganization() :: IN RAServiceException{}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " generateSignatureOrganization() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -1013,16 +1013,16 @@ public class RAPKIServiceIfaceImpl implements RAPKIServiceIface {
 			return serviceResponse.getStatus();
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " authenticatePKI() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " authenticatePKI() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " authenticatePKI() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
@@ -1178,16 +1178,16 @@ public class RAPKIServiceIfaceImpl implements RAPKIServiceIface {
 			return Constant.SUCCESS;
 		} catch (JDBCConnectionException | ConstraintViolationException | DataException | LockAcquisitionException
 				 | PessimisticLockException | QueryTimeoutException | SQLGrammarException | GenericJDBCException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " setPin() :: IN DATABASE EXCEPTION {}", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
 		} catch (RAServiceException e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " setPin() :: IN RAServiceException {}", e.getMessage());
 			throw new RAServiceException(e.getMessage());
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Unexpected exception", e);
 			logger.error(CLASS + " setPin() :: exception {} ", e.getMessage());
 			throw new Exception(messageSource.getMessage("api.error.something.went.wrong.please.try.after.sometime",
 					null, Locale.ENGLISH));
