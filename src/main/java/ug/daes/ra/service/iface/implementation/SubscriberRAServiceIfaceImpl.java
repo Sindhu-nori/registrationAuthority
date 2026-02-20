@@ -33,6 +33,7 @@ import org.springframework.web.client.RestTemplate;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ug.daes.ra.asserts.RAServiceAsserts;
+import ug.daes.ra.config.SecureUrlValidator;
 import ug.daes.ra.dto.*;
 import ug.daes.ra.dto.ApiResponses;
 import ug.daes.ra.enums.LogMessageType;
@@ -113,6 +114,8 @@ public class SubscriberRAServiceIfaceImpl implements SubscriberRAServiceIface {
 
 	@Autowired
 	RAPKIServiceIfaceImpl rapkiServiceIfaceImpl;
+
+	private static SecureUrlValidator secureUrlValidator;
 
 	/*
 	 * (non-Javadoc)
@@ -214,7 +217,7 @@ public class SubscriberRAServiceIfaceImpl implements SubscriberRAServiceIface {
 
 			HttpHeaders headersForGet = new HttpHeaders();
 			HttpEntity<Object> requestEntityForGet = new HttpEntity<>(headersForGet);
-
+			secureUrlValidator.validate(uri);
 			ResponseEntity<Resource> downloadUrlResult = restTemplate.exchange(uri, HttpMethod.GET, requestEntityForGet,
 					Resource.class);
 			logger.info(
