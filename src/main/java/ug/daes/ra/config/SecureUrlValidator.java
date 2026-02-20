@@ -14,44 +14,21 @@ public class SecureUrlValidator {
     private List<String> allowedHosts;
 
     public void validate(String url) {
-
         try {
             URI uri = new URI(url);
 
-            // Allow only HTTP/HTTPS
-            String scheme = uri.getScheme();
-            if (scheme == null ||
-                    (!scheme.equalsIgnoreCase("http") &&
-                            !scheme.equalsIgnoreCase("https"))) {
-                throw new IllegalArgumentException("Invalid scheme");
+            if (!"https".equalsIgnoreCase(uri.getScheme())) {
+                throw new IllegalArgumentException("Only HTTPS allowed");
             }
 
             String host = uri.getHost();
-            int port = uri.getPort();
 
-            if (host == null) {
-                throw new IllegalArgumentException("Invalid host");
-            }
-
-            String hostWithPort = (port == -1) ? host : host + ":" + port;
-
-            if (!allowedHosts.contains(hostWithPort) &&
-                    !allowedHosts.contains(host)) {
+            if (host == null || !allowedHosts.contains(host)) {
                 throw new IllegalArgumentException("Host not allowed");
             }
 
-            // DNS resolution check
-            InetAddress address = InetAddress.getByName(host);
-
-            if (address.isAnyLocalAddress() ||
-                    address.isLoopbackAddress() ||
-                    address.isSiteLocalAddress()) {
-
-                throw new IllegalArgumentException("Internal access blocked");
-            }
-
         } catch (Exception e) {
-            throw new IllegalArgumentException("Unsafe URL");
+            throw new IllegalArgumentException("Invalid or unsafe URL", e);
         }
     }
 }
